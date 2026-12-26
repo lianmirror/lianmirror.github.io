@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -133,6 +132,10 @@
 
   <url>
     <loc>https://lianmirror.github.io/artikel/weaver-unterschaetzte-ki-plattform.html</loc>
+  </url>
+
+  <url>
+    <loc>https://lianmirror.github.io/artikel/chatgpt-plus-persoenlicher-assistent.html</loc>
   </url>
 
 </urlset>
