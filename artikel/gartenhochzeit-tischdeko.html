@@ -29,17 +29,11 @@ body {
   color: var(--brown);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.75;
-  overflow-x: hidden;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
 }
 
 .container {
@@ -112,7 +106,7 @@ header {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.12fr .88fr;
+  grid-template-columns: 1.15fr .85fr;
   gap: 80px;
   align-items: center;
 }
@@ -128,7 +122,7 @@ header {
 
 .hero h1 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(48px, 5.8vw, 80px);
+  font-size: clamp(53px, 6.4vw, 88px);
   line-height: .98;
   letter-spacing: -3.5px;
   font-weight: 400;
@@ -162,58 +156,69 @@ header {
 
 
 /* =========================================
-   HERO IMAGE
+   HERO COLLAGE
 ========================================= */
 
 .hero-art {
-  min-height: 540px;
+  min-height: 500px;
   position: relative;
-  background: var(--brown);
+  background: var(--lavender-light);
   overflow: hidden;
 }
 
-.hero-art img {
-  width: 100%;
-  height: 540px;
-  object-fit: cover;
-}
-
-.hero-art::after {
-  content: "";
+.hero-word {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(45,33,29,.50),
-    transparent 55%
-  );
+  top: 18px;
+  left: 18px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 82px;
+  color: rgba(45,33,29,.08);
 }
 
-.hero-sticker {
+.hero-note {
   position: absolute;
-  z-index: 2;
-  left: 25px;
-  bottom: 25px;
-  max-width: 285px;
-  background: var(--cream);
-  padding: 20px 22px;
-  transform: rotate(-2deg);
+  padding: 30px;
+  box-shadow: 0 20px 45px rgba(45,33,29,.10);
 }
 
-.hero-sticker small {
+.hero-note small {
   display: block;
   color: var(--terracotta);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 8px;
-  font-weight: 800;
-  margin-bottom: 8px;
+  font-weight: bold;
+  margin-bottom: 12px;
 }
 
-.hero-sticker p {
+.hero-note p {
   font-family: Georgia, serif;
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 27px;
+  line-height: 1.18;
+}
+
+.hero-note.one {
+  width: 72%;
+  top: 105px;
+  left: 7%;
+  background: var(--white);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.hero-note.two {
+  width: 70%;
+  right: 6%;
+  bottom: 55px;
+  background: var(--brown);
+  color: var(--white);
+  transform: rotate(3deg);
+  z-index: 1;
+}
+
+.hero-note.two small {
+  color: var(--lavender);
 }
 
 
@@ -245,13 +250,17 @@ header {
   margin: 85px 0 30px;
 }
 
-.article-body h2:first-of-type {
-  margin-top: 75px;
-}
-
 .article-body h2 em {
   color: var(--terracotta);
   font-weight: 400;
+}
+
+.article-body h3 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 48px 0 18px;
 }
 
 .lead {
@@ -263,7 +272,7 @@ header {
 
 
 /* =========================================
-   HIGHLIGHTS
+   HIGHLIGHT
 ========================================= */
 
 .highlight {
@@ -284,7 +293,7 @@ header {
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: bold;
   margin-bottom: 14px;
 }
 
@@ -298,175 +307,141 @@ header {
 
 
 /* =========================================
-   VISUAL SLIDER
+   FLOW
 ========================================= */
 
-.visual-section {
-  background: var(--brown);
-  color: var(--white);
-  padding: 95px 0 100px;
-  overflow: hidden;
+.flow {
+  margin: 55px 0;
 }
 
-.visual-head {
-  margin-bottom: 45px;
+.flow-item {
   display: grid;
-  grid-template-columns: 1fr .7fr;
-  gap: 60px;
-  align-items: end;
-}
-
-.visual-section .mini-label {
-  color: var(--terracotta-light);
-}
-
-.visual-head h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(44px, 6vw, 72px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -2px;
-}
-
-.visual-head h2 em {
-  color: var(--lavender);
-  font-weight: 400;
-}
-
-.visual-head p {
-  color: #d9cfca;
-  font-size: 14px;
-  max-width: 430px;
-}
-
-.swipe-note {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--terracotta-light);
-  text-transform: uppercase;
-  letter-spacing: 1.7px;
-  font-size: 9px;
-  font-weight: 800;
-}
-
-.visual-slider {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 0 max(24px, calc((100vw - 1180px) / 2));
-  padding-bottom: 25px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--terracotta) rgba(255,255,255,.12);
-}
-
-.visual-slider::-webkit-scrollbar {
-  height: 7px;
-}
-
-.visual-slider::-webkit-scrollbar-track {
-  background: rgba(255,255,255,.10);
-}
-
-.visual-slider::-webkit-scrollbar-thumb {
-  background: var(--terracotta);
-}
-
-.visual-card {
-  flex: 0 0 min(390px, 78vw);
-  scroll-snap-align: start;
-}
-
-.visual-image {
-  width: 100%;
-  height: 530px;
-  background: #1c1512;
-  overflow: hidden;
-}
-
-.visual-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .35s ease;
-}
-
-.visual-card:hover .visual-image img {
-  transform: scale(1.02);
-}
-
-.visual-caption {
-  padding-top: 14px;
-  display: flex;
-  justify-content: space-between;
+  grid-template-columns: 65px 1fr;
   gap: 20px;
-  color: #cdbfba;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
 }
 
-.visual-caption span:last-child {
-  color: var(--terracotta-light);
+.flow-item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.flow-number {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: var(--terracotta);
+}
+
+.flow-item strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.flow-item p {
+  margin: 5px 0 0;
+  font-size: 13px;
 }
 
 
 /* =========================================
-   IDEA CARDS
+   COMPARISON
 ========================================= */
 
-.idea-grid {
+.compare-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 45px 0;
+  gap: 16px;
+  margin: 50px 0;
 }
 
-.idea-card {
-  padding: 30px;
-  min-height: 230px;
-  border: 1px solid var(--line);
-  background: var(--cream);
+.compare-card {
+  padding: 35px;
+  min-height: 300px;
 }
 
-.idea-card:nth-child(2),
-.idea-card:nth-child(5) {
-  background: var(--lavender-light);
-}
-
-.idea-card:nth-child(3),
-.idea-card:nth-child(6) {
+.compare-card.pin {
   background: var(--terracotta-light);
 }
 
-.idea-card small {
+.compare-card.blog {
+  background: var(--lavender-light);
+}
+
+.compare-card small {
   display: block;
   color: var(--terracotta);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 9px;
   font-weight: 800;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-.idea-card h3 {
-  font-family: Georgia, serif;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 400;
-  margin-bottom: 13px;
+.compare-card h3 {
+  margin: 0 0 18px;
+  font-size: 32px;
 }
 
-.idea-card p {
+.compare-card p {
   margin: 0;
   font-size: 14px;
 }
 
 
 /* =========================================
-   SIMPLE LIST
+   EXAMPLE
+========================================= */
+
+.example {
+  margin: 55px 0;
+  background: var(--cream);
+  padding: 45px;
+}
+
+.example-label {
+  color: var(--terracotta);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 9px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.example h3 {
+  margin: 0 0 22px;
+  font-size: 34px;
+}
+
+.example-row {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.example-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.example-row strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.example-row p {
+  margin: 0;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   LIST
 ========================================= */
 
 .simple-list {
@@ -485,7 +460,7 @@ header {
 .simple-item span {
   color: var(--terracotta);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: bold;
 }
 
 .simple-item p {
@@ -494,99 +469,77 @@ header {
 
 
 /* =========================================
-   NANO BANANA
+   PINA
 ========================================= */
 
-.tool-section {
-  background: var(--cream);
+.pina-break {
+  background: var(--brown);
+  color: var(--white);
   padding: 105px 0;
 }
 
-.tool-card {
+.pina-grid {
   display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  background: var(--brown);
-  color: var(--white);
-  overflow: hidden;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 75px;
 }
 
-.tool-image {
-  min-height: 590px;
-  background: var(--cream-dark);
-}
-
-.tool-image img {
-  width: 100%;
-  height: 100%;
-  min-height: 590px;
-  object-fit: cover;
-}
-
-.tool-content {
-  padding: 70px 65px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.tool-label {
+.pina-break .mini-label {
   color: var(--terracotta-light);
-  text-transform: uppercase;
-  letter-spacing: 2.3px;
-  font-size: 9px;
-  font-weight: 800;
-  margin-bottom: 20px;
 }
 
-.tool-content h2 {
+.pina-break h2 {
   font-family: Georgia, serif;
-  font-size: clamp(42px, 5vw, 64px);
-  line-height: 1;
-  letter-spacing: -2px;
+  font-size: clamp(43px, 6vw, 70px);
+  line-height: 1.03;
   font-weight: 400;
-  margin-bottom: 27px;
+  margin-bottom: 30px;
 }
 
-.tool-content h2 em {
+.pina-break h2 em {
   color: var(--lavender);
   font-weight: 400;
 }
 
-.tool-content p {
+.pina-break p {
+  max-width: 610px;
   color: #d9cfca;
-  font-size: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
-.tool-content strong {
-  color: var(--white);
+.pina-points {
+  margin: 30px 0;
 }
 
-.tool-button {
+.pina-point {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  color: #eee5e1;
+}
+
+.button {
   display: inline-block;
-  align-self: flex-start;
-  margin-top: 10px;
+  margin-top: 12px;
   background: var(--terracotta);
   color: var(--white);
-  padding: 15px 22px;
+  padding: 15px 23px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   font-size: 10px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
   transition: .2s ease;
 }
 
-.tool-button:hover {
+.button:hover {
   background: var(--lavender);
   color: var(--brown);
 }
 
 .affiliate-note {
-  margin-top: 22px !important;
-  margin-bottom: 0 !important;
-  color: #ad9f99 !important;
+  margin-top: 14px !important;
+  color: #aa9a92 !important;
   font-size: 10px !important;
-  line-height: 1.55;
+  max-width: 520px !important;
 }
 
 
@@ -604,12 +557,12 @@ header {
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: bold;
   margin-bottom: 18px;
 }
 
 .next-section h2 {
-  max-width: 800px;
+  max-width: 780px;
   font-family: Georgia, serif;
   font-size: clamp(40px, 5vw, 60px);
   line-height: 1.05;
@@ -618,7 +571,7 @@ header {
 }
 
 .next-section p {
-  max-width: 650px;
+  max-width: 620px;
   color: var(--text);
   margin-bottom: 28px;
 }
@@ -727,6 +680,10 @@ footer {
   color: var(--terracotta);
 }
 
+.legal-links a:hover {
+  color: var(--brown);
+}
+
 
 /* =========================================
    MOBILE
@@ -770,41 +727,43 @@ footer {
     padding: 65px 0 75px;
   }
 
-  .hero-grid {
+  .hero-grid,
+  .pina-grid {
     grid-template-columns: 1fr;
     gap: 50px;
   }
 
   .hero h1 {
-    font-size: clamp(44px, 12vw, 64px);
+    font-size: clamp(48px, 13vw, 65px);
     letter-spacing: -2.5px;
   }
 
   .hero-art {
-    min-height: 470px;
+    min-height: auto;
+    padding: 95px 18px 40px;
   }
 
-  .hero-art img {
-    height: 470px;
+  .hero-word {
+    font-size: 58px;
   }
 
-  .visual-head {
-    grid-template-columns: 1fr;
-    gap: 25px;
+  .hero-note {
+    position: relative;
+    width: 88% !important;
   }
 
-  .visual-slider {
-    padding-left: 18px;
-    padding-right: 18px;
+  .hero-note.one {
+    top: auto;
+    left: auto;
+    margin-bottom: 35px;
+    transform: rotate(-2deg);
   }
 
-  .visual-card {
-    flex-basis: 82vw;
-  }
-
-  .visual-image {
-    height: 110vw;
-    max-height: 560px;
+  .hero-note.two {
+    right: auto;
+    bottom: auto;
+    margin-left: auto;
+    transform: rotate(2deg);
   }
 
   .article-body {
@@ -815,31 +774,12 @@ footer {
     margin-top: 65px;
   }
 
-  .idea-grid {
+  .compare-grid {
     grid-template-columns: 1fr;
   }
 
-  .tool-section {
-    padding: 75px 0;
-  }
-
-  .tool-card {
-    grid-template-columns: 1fr;
-  }
-
-  .tool-image {
-    min-height: 0;
-  }
-
-  .tool-image img {
-    min-height: 0;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-  }
-
-  .tool-content {
-    padding: 45px 32px;
+  .pina-break {
+    padding: 80px 0;
   }
 
   .back-inner {
@@ -852,6 +792,7 @@ footer {
     gap: 12px;
   }
 }
+
 
 @media (max-width: 430px) {
 
@@ -866,36 +807,38 @@ footer {
   }
 
   .hero h1 {
-    font-size: 42px;
+    font-size: 46px;
   }
 
   .hero-intro {
     font-size: 19px;
   }
 
+  .hero-word {
+    font-size: 49px;
+  }
+
+  .hero-note p {
+    font-size: 23px;
+  }
+
+  .highlight,
+  .example {
+    padding: 28px;
+  }
+
   .lead {
     font-size: 21px !important;
   }
 
-  .highlight {
-    padding: 28px;
-  }
-
-  .visual-card {
-    flex-basis: 84vw;
-  }
-
-  .tool-content {
-    padding: 38px 25px;
-  }
-
-  .tool-content h2 {
-    font-size: 40px;
+  .example-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 }
 
 </style>
-<style>body{margin:0;background:#faf6ee;color:#371c23;font:19px/1.6 system-ui}main{max-width:760px;margin:auto;padding:56px 6%}main h1,main h2{font:normal clamp(34px,6vw,66px)/1.06 Georgia;color:#691d32;margin:24px 0}main h2{font-size:32px;margin-top:46px}main p{font:inherit;margin:16px 0}aside{padding:28px;margin:32px 0;background:#631c30;color:#fff8ea}aside strong{font:italic 30px Georgia}main small{letter-spacing:.14em;font-size:13px}</style></head>
+</head>
 <body>
 
 
@@ -922,28 +865,79 @@ footer {
 </header>
 
 
-<main><small>WOHNEN &amp; INSPIRATION   /   HOCHZEIT</small>
-<h1>Gartenhochzeit<br><em>Drei Vasen für acht Gäste</em></h1>
-<p>Stell dir vor, deine beste Freundin sitzt dir beim Hochzeitsessen gegenüber. Du siehst ihre Ohrringe, den Rand ihres Glases und dazwischen einen riesigen Strauss. Für einen langen Abend am Gartentisch würde ich die Blumen lieber auf drei niedrige Vasen verteilen.</p>
-<p>Probiert die Idee an einem Tisch mit vier Plätzen pro Seite aus. Ein weisses Tischtuch, cremefarbene Blüten und ein einzelner Beerenton reichen für den Anfang.</p>
-<h2>Das braucht ihr pro Tisch</h2>
-<ul style="padding-left:1.3em"><li>3 niedrige, standfeste Vasen mit schmaler Öffnung</li><li>6 helle Blüten und 3 Blüten in eurer Akzentfarbe, jeweils mit eigenem Stiel</li><li>3 kleine Zweige Blattgrün, Wasser und eine Blumenschere</li><li>8 Servietten und 8 Platzkarten</li></ul>
-<h2>So deckt ihr den Probetisch</h2>
-<p><strong>1. Erst die Teller.</strong> Deckt alle acht Plätze ein. Stellt auch Wasserflaschen, Brotkörbe und die grösste Servierplatte auf den Tisch. Fotografiert ihn einmal von oben. Auf dem Foto seht ihr, wo wirklich noch Platz ist.</p>
-<p><strong>2. Dann die Blumen.</strong> Füllt die Vasen mit Wasser. Entfernt Blätter unterhalb der Wasserlinie. Schneidet die Stiele so kurz, dass die Blüten knapp über dem Rand sitzen. Kombiniert je zwei helle Blüten, eine dunkle und einen grünen Zweig.</p>
-<p><strong>3. Die Mitte bleibt beweglich.</strong> Stellt je eine Vase in die drei Lücken zwischen den vier Gedecken entlang der Tischmitte. Sitzt eine Vase genau dort, wo eine Platte stehen soll, versetzt sie leicht. Bei einer sehr schmalen Tafel darf die dritte Vase auf den Geschenketisch wandern.</p>
-<p><strong>4. Testet die Aussicht.</strong> Setzt euch gegenüber, reicht das Brot weiter und schenkt Wasser ein. Prüft draussen, ob die Vasen sicher stehen. Schiebt lose Namenskarten bei Wind in eine Serviettenfalte. Klärt mit der Location, wohin die Tische bei Regen umziehen.</p>
-<aside><strong>Hochgerechnet für 48 Gäste</strong><br>Bei sechs gleich gedeckten Tischen mit je acht Plätzen braucht ihr 18 Vasen, 36 helle und 18 dunkle Blüten, 18 Zweige und je 48 Servietten und Karten. Separat zählen müsst ihr alles, was ihr am Buffet oder bei der Trauung dekoriert.</aside>
-<h2>Drei Fotos, die beim Aufbau helfen</h2>
-<p>Fotografiert die ganze Tafel vom Kopfende, ein einzelnes Gedeck von oben und die Blumen auf Augenhöhe eines sitzenden Gastes. Schickt die drei Fotos mit der Stückliste an die Person, die den Aufbau übernimmt. So muss sie am Hochzeitstag keine Abstände erraten.</p>
-<section id="werbetext" style="scroll-margin-top:100px"><small>FÜR FLORISTIK &amp; HOCHZEITSPLANUNG</small>
-<h2>Wie wirbst du mit diesem Probetisch?</h2>
-<p>Zeig zuerst das Foto auf Augenhöhe. Es beantwortet eine Frage, die viele Paare beim Blick auf ein Blumenarrangement haben. Können wir uns beim Essen noch sehen? Wenn du Tischfloristik anbietest, kannst du diesen Text an dein Angebot anpassen.</p>
-<aside><strong>Textvorlage für deinen Pin</strong><br><br>«Auf eurer Gartenhochzeit wollt ihr euch über den Tisch hinweg anlächeln können? Drei niedrige Vasen lassen den Blick frei. Für acht Plätze habe ich Creme und Beerenrot kombiniert. Schickt mir eure Tischmasse und Lieblingsfarben, wenn ihr eine passende Tischfloristik sucht.»</aside>
-<p>Verwende für deine Werbung ein eigenes, freigegebenes Foto. Bezeichne einen Probetisch auch als solchen. Ergänze nur Leistungen, die du wirklich anbietest.</p>
-<p>Für die nächste Anfrage kannst du deinem KI-Assistenten die Tischgrösse, Farben und dein Angebot geben. Lass ihn die Stückliste hochrechnen und einen kurzen Pin-Text entwerfen. Prüfe die Mengen und ergänze Preise und freie Termine selbst.</p>
-<p><strong>Werbung · MILA by LIORA</strong><br>Im begleitenden Kurs lernst du, deinen persönlichen Assistenten in ChatGPT einzurichten. <a style="text-decoration:underline" href="/artikel/chatgpt-plus-persoenlicher-assistent.html#mila">So funktioniert der Einstieg mit MILA</a></p></section>
-<p><a href="/blog.html" style="text-decoration:underline">Mehr im Creatorbase-Blog</a></p></main><footer>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="mini-label">Wohnen &amp; Inspiration · Gartenhochzeit ✦</div>
+      <h1>Garten&shy;hochzeit<br><em>Drei Vasen für acht Gäste</em></h1>
+      <div class="hero-intro">Stell dir vor, deine beste Freundin sitzt dir beim Hochzeitsessen gegenüber. Du siehst ihre Ohrringe, den Rand ihres Glases und dazwischen einen riesigen Strauss. Für einen langen Abend am Gartentisch würde ich die Blumen lieber auf drei niedrige Vasen verteilen.</div>
+      <div class="hero-meta"><span>Creatorbase Guide</span><span>·</span><span>Tischdeko</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-word" aria-hidden="true">liebe.</div>
+      <div class="hero-note one"><small>Pro Vase</small><p>Drei Blüten, ein Zweig.</p></div>
+      <div class="hero-note two"><small>Pro Tisch</small><p>Freier Blick fürs Lächeln. ✦</p></div>
+    </div>
+  </div>
+</section>
+
+<article class="article-body">
+  <div class="article-container">
+    <p class="lead">Probiert die Idee an einem Tisch mit vier Plätzen pro Seite aus. Ein weisses Tischtuch, cremefarbene Blüten und ein einzelner Beerenton reichen für den Anfang.</p>
+
+    <h2>Das braucht ihr <em>pro Tisch</em></h2>
+
+    <ul style="padding-left:1.3em;color:var(--text)"><li>3 niedrige, standfeste Vasen mit schmaler Öffnung</li><li>6 helle Blüten und 3 Blüten in eurer Akzentfarbe, jeweils mit eigenem Stiel</li><li>3 kleine Zweige Blattgrün, Wasser und eine Blumenschere</li><li>8 Servietten und 8 Platzkarten</li></ul>
+
+    <h2>So deckt ihr <em>den Probetisch</em></h2>
+
+    <p><strong>1. Erst die Teller.</strong> Deckt alle acht Plätze ein. Stellt auch Wasserflaschen, Brotkörbe und die grösste Servierplatte auf den Tisch. Fotografiert ihn einmal von oben. Auf dem Foto seht ihr, wo wirklich noch Platz ist.</p>
+
+    <p><strong>2. Dann die Blumen.</strong> Füllt die Vasen mit Wasser. Entfernt Blätter unterhalb der Wasserlinie. Schneidet die Stiele so kurz, dass die Blüten knapp über dem Rand sitzen. Kombiniert je zwei helle Blüten, eine dunkle und einen grünen Zweig.</p>
+
+    <p><strong>3. Die Mitte bleibt beweglich.</strong> Stellt je eine Vase in die drei Lücken zwischen den vier Gedecken entlang der Tischmitte. Sitzt eine Vase genau dort, wo eine Platte stehen soll, versetzt sie leicht. Bei einer sehr schmalen Tafel darf die dritte Vase auf den Geschenketisch wandern.</p>
+
+    <p><strong>4. Testet die Aussicht.</strong> Setzt euch gegenüber, reicht das Brot weiter und schenkt Wasser ein. Prüft draussen, ob die Vasen sicher stehen. Schiebt lose Namenskarten bei Wind in eine Serviettenfalte. Klärt mit der Location, wohin die Tische bei Regen umziehen.</p>
+
+    <div class="highlight"><small>Hochgerechnet für 48 Gäste</small><p>Bei sechs gleich gedeckten Tischen mit je acht Plätzen braucht ihr 18 Vasen, 36 helle und 18 dunkle Blüten, 18 Zweige und je 48 Servietten und Karten. Separat zählen müsst ihr alles, was ihr am Buffet oder bei der Trauung dekoriert.</p></div>
+
+    <h2>Drei Fotos, die beim <em>Aufbau helfen</em></h2>
+
+    <p>Fotografiert die ganze Tafel vom Kopfende, ein einzelnes Gedeck von oben und die Blumen auf Augenhöhe eines sitzenden Gastes. Schickt die drei Fotos mit der Stückliste an die Person, die den Aufbau übernimmt. So muss sie am Hochzeitstag keine Abstände erraten.</p>
+
+    <section id="werbetext" style="scroll-margin-top:100px"><small class="mini-label">FÜR FLORISTIK &amp; HOCHZEITSPLANUNG</small>
+
+    <h2 style="margin-top:10px">Wie wirbst du mit <em>diesem Probetisch?</em></h2>
+
+    <p>Zeig zuerst das Foto auf Augenhöhe. Es beantwortet eine Frage, die viele Paare beim Blick auf ein Blumenarrangement haben. Können wir uns beim Essen noch sehen? Wenn du Tischfloristik anbietest, kannst du diesen Text an dein Angebot anpassen.</p>
+
+    <div class="highlight terra"><small>Textvorlage für deinen Pin</small><p>«Auf eurer Gartenhochzeit wollt ihr euch über den Tisch hinweg anlächeln können? Drei niedrige Vasen lassen den Blick frei. Für acht Plätze habe ich Creme und Beerenrot kombiniert. Schickt mir eure Tischmasse und Lieblingsfarben, wenn ihr eine passende Tischfloristik sucht.»</p></div>
+
+    <p>Verwende für deine Werbung ein eigenes, freigegebenes Foto. Bezeichne einen Probetisch auch als solchen. Ergänze nur Leistungen, die du wirklich anbietest.</p>
+
+    <p>Für die nächste Anfrage kannst du deinem KI-Assistenten die Tischgrösse, Farben und dein Angebot geben. Lass ihn die Stückliste hochrechnen und einen kurzen Pin-Text entwerfen. Prüfe die Mengen und ergänze Preise und freie Termine selbst.</p>
+
+    <p><strong>Werbung · MILA by LIORA</strong><br>Im begleitenden Kurs lernst du, deinen persönlichen Assistenten in ChatGPT einzurichten. <a style="text-decoration:underline" href="/artikel/chatgpt-plus-persoenlicher-assistent.html#mila">So funktioniert der Einstieg mit MILA</a></p></section>
+  </div>
+</article>
+
+<section class="next-section">
+  <div class="container">
+    <div class="next-label">Wohnen &amp; Inspiration ✦</div>
+    <h2>Platz in der kleinen Küche.</h2>
+    <p>Mit Brett und Schüssel findest du heraus, welche Fläche du beim Kochen wirklich brauchst.</p>
+    <a class="next-link" href="/artikel/kleine-kueche-einrichten.html">Zur Küchenplanung →</a>
+  </div>
+</section>
+<section class="back">
+  <div class="container back-inner">
+    <div><small>Creatorbase</small><h3>Mehr Ideen für deinen Alltag.</h3></div>
+    <div class="back-links"><a href="/blog.html" class="back-link">Alle Artikel</a></div>
+  </div>
+</section>
+</main>
+<footer>
 
   <div class="container">
 
