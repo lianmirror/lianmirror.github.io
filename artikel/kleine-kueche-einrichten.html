@@ -851,6 +851,16 @@ footer {
 .planner input {width:100%;min-width:0;padding:11px;color:var(--brown);background:var(--white);font:18px Georgia,serif;border:1px solid var(--text);border-radius:0}
 .planner output {grid-column:1/-1;white-space:pre-line;font:21px/1.45 Georgia,serif;border-top:1px solid var(--line);padding-top:16px}
 @media print {header,footer,.hero-art,.next-section,.back,.hero-meta{display:none}.hero,.article-body{padding:0}.hero-grid{display:block}.hero h1{font-size:36px}.article-body h2{font-size:28px;margin:24px 0 12px}.example,.highlight,figure{break-inside:avoid;margin:18px 0;padding:14px}}
+
+figure.editorial {margin:40px auto;max-width:490px;min-width:0}
+.hero figure.editorial {margin:0 auto;width:100%;max-width:440px}
+.editorial img {width:100%;height:auto;display:block}
+.editorial figcaption {margin-top:12px;font-size:14px;line-height:1.5;color:var(--text)}
+.editorial small {display:block;font:12px/1.5 Arial,sans-serif;margin-top:6px;color:var(--text)}
+.photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:36px 0}
+.photo-pair figure.editorial {margin:0}
+@media(max-width:580px){.photo-pair{grid-template-columns:1fr;gap:28px}.photo-pair figure.editorial{margin:auto}}
+@media print {figure.editorial {break-inside:avoid;max-width:235px}.hero figure.editorial{display:none}}
 </style>
 </head>
 <body>
@@ -888,11 +898,7 @@ footer {
       <div class="hero-intro">Du willst eine Zwiebel schneiden. Erst schiebst du die Kaffeemühle zur Seite, dann landet die Obstschale auf dem Esstisch. Und jetzt fehlt der Platz für die Schüssel.</div>
       <div class="hero-meta"><span>Creatorbase Guide</span><span>·</span><span>5 Ideen für mehr Platz</span></div>
     </div>
-    <div class="hero-art">
-      <div class="hero-word" aria-hidden="true">platz.</div>
-      <div class="hero-note one"><small>Erster Test</small><p>Brett und Schüssel.</p></div>
-      <div class="hero-note two"><small>Zweiter Test</small><p>Was darf bleiben? ✦</p></div>
-    </div>
+    <figure class="editorial"><img src="/bilder/creatorbase/kueche-gesamt.jpg" width="960" height="1431" fetchpriority="high" decoding="async" alt="Kleine helle Küchenzeile mit einer Kaffee-Ecke links am Fenster und einem Schneidebrett zwischen Spüle und Kochfeld."><figcaption>Die Kaffeemaschine steht links am Fenster. Rechts der Spüle bleibt Platz für die Vorbereitung.<small>Bildquelle: Lian Mirror · KI-generiert mit Nano Banana Pro</small></figcaption></figure>
   </div>
 </section>
 
@@ -902,6 +908,7 @@ footer {
 <p>Wir richten eine kleine Küchenzeile zweimal ein. Einmal mit dem, was schon da ist. Dann schauen wir, für welchen Kauf sich der Weg zu IKEA überhaupt noch lohnt. Wenn du gerade mit dem Massband in der Küche stehst, kannst du direkt <a href="#rechner">deine Masse ausprobieren</a> oder <a href="#messliste">die Messliste öffnen</a>.</p>
 <h2>01 · Wo geht dir beim Kochen <em>der Platz aus?</em></h2>
 <p>Unser Beispiel ist eine Mietwohnung mit einer geraden Küchenzeile. Links liegt die Spüle, rechts das Kochfeld. Dazwischen bleiben nach den erforderlichen Abständen 80 cm nutzbare Breite und 55 cm Tiefe. Das sind Beispielmasse. Bei dir zählen die tatsächlich freie Fläche und die Vorgaben deiner Geräte.</p>
+<div class="photo-pair"><figure class="editorial"><img src="/bilder/creatorbase/kueche-vorher.jpg" width="960" height="1431" loading="lazy" decoding="async" alt="Ein Tablett mit Vorratsgläsern steht zwischen Spüle und Kochfeld auf der Holzarbeitsplatte."><figcaption>Vorher · Das Tablett teilt die Fläche in zwei kleine Stücke.<small>Bildquelle: Lian Mirror · KI-generiert mit Nano Banana Pro</small></figcaption></figure><figure class="editorial"><img src="/bilder/creatorbase/kueche-nachher.jpg" width="960" height="1431" loading="lazy" decoding="async" alt="Auf der freigeräumten Holzplatte liegen ein Schneidebrett mit Karotte und eine grüne Schüssel."><figcaption>Nachher · Ohne das Tablett ist Platz für ein grosses Brett. Die Skizze darunter zeigt die Masse aus dem Rechenbeispiel.<small>Bildquelle: Lian Mirror · KI-generiert mit Nano Banana Pro</small></figcaption></figure></div>
 <figure><svg viewBox="0 0 560 342" role="img" aria-label="80 cm breite Küchenfläche. Vorher sind 25 und 35 cm getrennt frei. Nach dem Umräumen finden Brett und Schüssel nebeneinander Platz." xmlns="http://www.w3.org/2000/svg"><g font-family="Georgia,serif" font-size="24" fill="#2d211d"><text x="40" y="40">Vorher · 80 cm zwischen Spüle und Herd</text>
 <rect x="40" y="58" width="480" height="76" fill="#fffdfb"/><rect x="190" y="58" width="120" height="76" fill="#d9b7aa"/><g text-anchor="middle"><text x="115" y="104">25 cm</text><text x="250" y="104">Gläser</text><text x="415" y="104">35 cm</text></g>
 <text x="40" y="193">Nachher · Gläser im Auszug</text><rect x="40" y="214" width="480" height="76" fill="#fffdfb"/><rect x="40" y="214" width="240" height="76" fill="#e5ddf3"/><rect x="310" y="214" width="132" height="76" fill="#d9b7aa"/><g text-anchor="middle"><text x="160" y="260">Brett 40</text><text x="376" y="260">Schale 22</text><text x="481" y="260">13</text></g><path d="M280 298v8h30v-8" stroke="#665851" fill="none"/><text x="295" y="331" text-anchor="middle">5 cm Abstand</text></g></svg><figcaption>Breitenvergleich in cm. Die farbigen Balken zeigen den Platzbedarf auf der Arbeitsplatte. · Grafik von Creatorbase</figcaption></figure>
@@ -937,6 +944,7 @@ return [check('Nebeneinander',x+s+g,Math.max(y,s)),check('Brett gedreht',y+s+g,M
 <h2>03 · Wohin mit den Dingen, <em>die jetzt im Weg sind?</em></h2>
 <p>Für die Gläser brauchen wir einen neuen Platz. Im einzigen tiefen Auszug liegen drei Bleche unter den Auflaufformen. Im schmalen Unterschrank daneben stehen zwei selten benutzte Schüsseln. Die Reihenfolge beim Umräumen entscheidet, ob am Schluss alles auf dem Esstisch landet.</p>
 <div class="example"><div class="example-label">Unser Umzug in drei Schritten</div><h3>Erst Platz schaffen, dann umräumen.</h3><div class="example-row"><strong>Schrank</strong><p>Die beiden Schüsseln ineinanderstellen und bei den Auflaufformen unterbringen. Prüfe bei empfindlichen Schalen, ob sie sich sicher stapeln lassen.</p></div><div class="example-row"><strong>Bleche</strong><p>Das grösste Blech hochkant in den frei gewordenen Schrank halten. Miss Höhe unter dem Scharnier und Tiefe bei geschlossener Tür. Ein stabiler Trenner hält die Bleche einzeln greifbar.</p></div><div class="example-row"><strong>Auszug</strong><p>Eine Lage Gläser mit beschrifteten Deckeln einräumen. Erst mit einem Glas vorsichtig schliessen. Prüfe die zulässige Last des Auszugs vor dem Befüllen.</p></div></div>
+<figure class="editorial"><img src="/bilder/creatorbase/kueche-auszug.jpg" width="960" height="1431" loading="lazy" decoding="async" alt="Vorratsgläser liegen in einem Auszug. Daneben stehen Backbleche hochkant in einem schmalen Schrank."><figcaption>Bei niedrigen Auszügen nur dicht verschlossene Gläser liegend lagern und mit Trennstegen gegen Rollen sichern. In tiefen Auszügen die Gläser aufrecht stellen und die Deckel beschriften.<small>Bildquelle: Lian Mirror · KI-generiert mit Nano Banana Pro</small></figcaption></figure>
 <p><strong>So prüfst du einen Einsatz im Laden.</strong> Innen misst die Schublade 36 × 44 cm. Zwei Einsätze mit je 18,5 cm Aussenbreite brauchen zusammen 37 cm. Schon ein Zentimeter zu viel. Zwei mit 17 cm lassen zusammen 2 cm übrig. Miss auch den oberen Rand der Einsätze, der oft weiter auslädt als der Boden.</p>
 <h2>04 · Wo trinkst du <em>deinen ersten Kaffee?</em></h2>
 <p>Wenn morgens eine Person Brot schneidet und die andere Kaffee macht, reicht schon eine Tasse am falschen Ende der Zeile für ein kleines Gedränge. Stell dich an die Maschine und greif nacheinander nach Tasse, Bohnen und Löffel. Bei welchem Griff musst du hinter der anderen Person durch?</p>
